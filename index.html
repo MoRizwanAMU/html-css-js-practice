@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+
+    <style>
+      body {
+        padding-top: 40px;
+        display: flex;
+        justify-content: center; /* center hotizontally */
+        align-items: center; /* center vertically */
+        height: 50vh;
+      }
+
+      input::placeholder {
+        font-size: 20px;
+        padding-left: 30px;
+      }
+
+      .calculator {
+        border: 2px;
+        background-color: white;
+      }
+
+      h1 {
+        text-align: center;
+        font-size: 40px;
+      }
+
+      input {
+        width: 470px;
+        height: 80px;
+        border-radius: 20px;
+        border-width: 1px;
+      }
+
+      .allbody {
+        background-color: rgb(255, 255, 255);
+        display: grid;
+        margin-top: 10px;
+        border: 1px solid black;
+        border-radius: 15px;
+        padding: 20px;
+      }
+
+      table {
+        margin-top: 10px;
+        border-spacing: 20px;
+      }
+
+      table td {
+        text-align: center;
+        height: 10px;
+        width: 50px;
+      }
+
+      td {
+        background-color: #f0f0f0;
+        color: dark;
+        padding: 20px;
+        border-collapse: separate;
+        border-spacing: 0px;
+        border: none;
+        border-radius: 34px;
+      }
+
+      .color {
+        background-color: rgb(231, 236, 255);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <h1>Calculator</h1>
+      <div class="allbody">
+        <input type="text" placeholder="your calculation here" />
+
+        <table>
+          <tr class="firstrow">
+            <td class="color" onclick="clearDisplay()">Clear</td>
+            <td class="color" onclick="deleteChar()">DEL</td>
+            <td class="color" onclick="append('%')">%</td>
+            <td class="color" onclick="append('/')">/</td>
+          </tr>
+
+          <tr class="secondrow">
+            <td onclick="append('7')">7</td>
+            <td onclick="append('8')">8</td>
+            <td onclick="append('9')">9</td>
+            <td class="color" onclick="append('*')">*</td>
+          </tr>
+
+          <tr class="thirdrow">
+            <td onclick="append('4')">4</td>
+            <td onclick="append('5')">5</td>
+            <td onclick="append('6')">6</td>
+            <td class="color" onclick="append('-')">-</td>
+          </tr>
+
+          <tr>
+            <td onclick="appned('1')">1</td>
+            <td onclick="append('2')">2</td>
+            <td onclick="append()">3</td>
+            <td class="color" onclick="append('+')">+</td>
+          </tr>
+
+          <tr class="fourthrow">
+            <td onclick="append('0')">0</td>
+            <td onclick="append('.')">.</td>
+            <td class="color" onclick="calculate()">=</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </body>
+
+  <script>
+    const display = document.querySelector("input");
+
+    function append(value) {
+      display.value += value; // Add number/operator to display
+    }
+
+    function clearDisplay() {
+      display.value = ""; // clear everything
+    }
+
+    function deleteChar() {
+      display.value = display.value.slice(0, -1); // remove last character
+    }
+
+    function calculate() {
+      try {
+        display.value = eval(display.value); // Calculate result
+      } catch {
+        display.value = "Error"; // Handle invalid input
+      }
+    }
+  </script>
+</html>
